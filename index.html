@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MapRecords</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+  </head>
+  <body>
+    <header class="app-header" aria-live="polite">
+      <h1 id="groupTitle">地図を読み込み中...</h1>
+      <button id="logoutButton" class="secondary" hidden>ログアウト</button>
+    </header>
+
+    <main class="layout">
+      <section id="authSection" class="panel auth-panel" hidden>
+        <h2>地図を開く</h2>
+        <p>地図管理用のGoogleアカウントでサインインしてください。</p>
+        <button id="googleLoginButton" class="primary large">Googleでログイン</button>
+      </section>
+
+      <section id="appSection" hidden>
+        <section class="panel action-panel" aria-label="記録の操作">
+          <h2>記録する</h2>
+          <p class="hint">ボタンを押す → 内容を書く → 保存する の順で進みます。</p>
+          <div class="button-row">
+            <button id="saveCurrentLocationButton" class="primary large">ここを記録する</button>
+            <button id="startAreaDrawButton" class="accent large">エリアを描きはじめる</button>
+            <button id="clearAreaDrawButton" class="secondary large" disabled>描いた線を消す</button>
+            <button id="saveAreaButton" class="primary large" disabled>このエリアを保存する</button>
+          </div>
+        </section>
+
+        <section class="panel form-panel" aria-label="記録の詳細">
+          <h2>内容を入力する</h2>
+          <label for="titleInput">タイトル</label>
+          <input id="titleInput" type="text" placeholder="例: 見守りポイント" maxlength="60" />
+
+          <label for="noteInput">メモ</label>
+          <textarea id="noteInput" rows="3" placeholder="補足を書けます。"></textarea>
+        </section>
+
+        <section class="panel map-panel" aria-label="地図">
+          <h2>地図</h2>
+          <div id="map" role="application" aria-label="地図"></div>
+        </section>
+
+        <section class="panel list-panel" aria-label="記録一覧">
+          <h2>記録一覧</h2>
+          <p id="listEmptyText" class="hint">まだ記録はありません。</p>
+          <ul id="recordList"></ul>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
